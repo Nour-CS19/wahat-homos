@@ -1,0 +1,439 @@
+/* App.css - Modern Menu Styles */
+
+/* ================================
+   Global Styles
+   ================================ */
+   * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  .app-wrapper {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+    background-attachment: fixed;
+  }
+  
+  /* ================================
+     Header Styles
+     ================================ */
+  .app-header {
+    background: linear-gradient(135deg, #92400E 0%, #D97706 50%, #92400E 100%);
+    padding: 2rem 0;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border-bottom: 4px solid #FBBF24;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  
+  .header-icon {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 1rem;
+    border-radius: 1rem;
+    font-size: 2rem;
+    color: #FCD34D;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  }
+  
+  .header-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+    margin: 0;
+  }
+  
+  .header-subtitle {
+    color: #FDE68A;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  
+  .btn-language {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 1rem;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+  
+  .btn-language:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  }
+  
+  /* ================================
+     Section Titles
+     ================================ */
+  .section-title {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.5);
+  }
+  
+  .title-underline {
+    width: 120px;
+    height: 6px;
+    background: linear-gradient(90deg, #D97706, #FBBF24, #D97706);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.5);
+  }
+  
+  /* ================================
+     Category Card Styles
+     ================================ */
+  .category-card {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    border: 3px solid;
+    border-radius: 1.5rem;
+    padding: 2rem;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    height: 100%;
+  }
+  
+  .category-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    transform: scale(0);
+    transition: transform 0.6s ease;
+  }
+  
+  .category-card:hover::before {
+    transform: scale(1);
+  }
+  
+  .category-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    border-color: var(--hover-color);
+  }
+  
+  .category-card-body {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .category-icon {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    animation: bounce 2s infinite;
+    filter: drop-shadow(0 4px 12px currentColor);
+    color: #ffffff !important;
+  }
+  
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  .category-name {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+  }
+  
+  .category-arrow {
+    font-size: 1.5rem;
+    opacity: 0;
+    transform: translateX(0);
+    transition: all 0.3s ease;
+  }
+  
+  .category-card:hover .category-arrow {
+    opacity: 1;
+    transform: translateX(10px);
+  }
+  
+  /* ================================
+     Menu Item Card Styles
+     ================================ */
+  .menu-item-card {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    border: 2px solid #475569;
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .menu-item-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(217, 119, 6, 0.1), transparent);
+    transition: left 0.5s ease;
+  }
+  
+  .menu-item-card:hover::after {
+    left: 100%;
+  }
+  
+  .menu-item-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 48px rgba(217, 119, 6, 0.3);
+    border-color: #D97706;
+  }
+  
+  .menu-item-body {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .menu-item-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    flex: 1;
+    line-height: 1.3;
+  }
+  
+  .menu-item-price {
+    background: linear-gradient(135deg, #D97706, #FBBF24);
+    color: #ffffff;
+    padding: 0.65rem 1.25rem;
+    border-radius: 2rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    white-space: nowrap;
+    margin-left: 1rem;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.4);
+  }
+  
+  .menu-item-description {
+    color: #ffffff;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0;
+    opacity: 0.9;
+  }
+  
+  /* ================================
+     Back Button
+     ================================ */
+  .btn-back {
+    background: linear-gradient(135deg, #475569, #64748b);
+    color: #fff;
+    border: none;
+    padding: 0.875rem 1.75rem;
+    border-radius: 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  }
+  
+  .btn-back:hover {
+    background: linear-gradient(135deg, #64748b, #475569);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+  
+  .category-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 0;
+    color: #ffffff;
+    text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.5);
+  }
+  
+  /* ================================
+     Empty State
+     ================================ */
+  .empty-state {
+    padding: 3rem;
+    background: rgba(30, 41, 59, 0.5);
+    border-radius: 1.5rem;
+    border: 2px dashed #475569;
+  }
+  
+  /* ================================
+     Pagination Styles
+     ================================ */
+  .pagination {
+    gap: 0.5rem;
+  }
+  
+  .pagination .page-item {
+    margin: 0;
+  }
+  
+  .pagination .page-link {
+    background: linear-gradient(135deg, #1e293b, #334155);
+    border: 2px solid #475569;
+    color: #ffffff;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+  
+  .pagination .page-link:hover {
+    background: linear-gradient(135deg, #334155, #475569);
+    border-color: #D97706;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(217, 119, 6, 0.3);
+  }
+  
+  .pagination .page-item.active .page-link {
+    background: linear-gradient(135deg, #D97706, #FBBF24);
+    border-color: #D97706;
+    color: #ffffff;
+    box-shadow: 0 6px 20px rgba(217, 119, 6, 0.5);
+  }
+  
+  .pagination .page-item.disabled .page-link {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    border-color: #334155;
+    color: #64748b;
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  
+  .pagination .page-item.disabled .page-link:hover {
+    transform: none;
+    border-color: #334155;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+  
+  /* ================================
+     Footer
+     ================================ */
+  .app-footer {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    border-top: 3px solid #D97706;
+    margin-top: 4rem;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.3);
+    color: #ffffff;
+  }
+  
+  /* ================================
+     Loading Spinner
+     ================================ */
+  .spinner-border {
+    border-width: 0.4rem;
+  }
+  
+  /* ================================
+     Responsive Design
+     ================================ */
+  @media (max-width: 992px) {
+    .header-title {
+      font-size: 2rem;
+    }
+    
+    .section-title {
+      font-size: 2.25rem;
+    }
+    
+    .category-icon {
+      font-size: 3rem;
+    }
+    
+    .category-name {
+      font-size: 1.5rem;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .app-header {
+      padding: 1.5rem 0;
+    }
+    
+    .header-title {
+      font-size: 1.75rem;
+    }
+    
+    .header-subtitle {
+      font-size: 0.9rem;
+    }
+    
+    .section-title {
+      font-size: 2rem;
+    }
+    
+    .category-card {
+      padding: 1.5rem;
+    }
+    
+    .category-icon {
+      font-size: 2.5rem;
+    }
+    
+    .category-name {
+      font-size: 1.25rem;
+    }
+    
+    .menu-item-name {
+      font-size: 1.25rem;
+    }
+    
+    .menu-item-price {
+      font-size: 1rem;
+      padding: 0.5rem 1rem;
+    }
+    
+    .category-title {
+      font-size: 1.75rem;
+    }
+  }
+  
+  /* ================================
+     Custom Scrollbar
+     ================================ */
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #0f172a;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #D97706, #FBBF24);
+    border-radius: 10px;
+    border: 2px solid #0f172a;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #FBBF24, #D97706);
+  }
