@@ -1,4 +1,6 @@
-const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
+// The cloud name is public Cloudinary configuration. Keep a fallback so the
+// GitHub Pages build still resolves imagePath/publicId when .env is unavailable.
+const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || 'keps3rgh';
 
 /**
  * Returns a Cloudinary image URL from a Firestore record.
