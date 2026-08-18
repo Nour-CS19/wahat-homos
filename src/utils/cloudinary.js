@@ -6,16 +6,28 @@ const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
  * cloudinaryPublicId, publicId.
  */
 export const getCloudinaryImageUrl = (record) => {
-  const directUrl = record?.cloudinaryUrl || record?.imageUrl || record?.imagePath || record?.photoURL || record?.image;
+  const directUrl = [
+    record?.cloudinaryUrl,
+    record?.cloudinary_url,
+    record?.imageUrl,
+    record?.image_url,
+    record?.imagePath,
+    record?.photoURL,
+    record?.downloadURL,
+    record?.downloadUrl,
+    record?.url,
+    record?.image,
+  ].find((value) => typeof value === 'string' && value.trim());
 
   if (typeof directUrl === 'string' && /^https?:\/\//i.test(directUrl)) {
-    return directUrl;
+    return directUrl.trim();
   }
 
-  const publicId = record?.cloudinaryPublicId || record?.publicId || directUrl;
+  const publicId = record?.cloudinaryPublicId || record?.publicId || record?.public_id || directUrl;
   if (!cloudName || !publicId) return null;
 
   const encodedPublicId = String(publicId)
+    .trim()
     .split('/')
     .map(encodeURIComponent)
     .join('/');

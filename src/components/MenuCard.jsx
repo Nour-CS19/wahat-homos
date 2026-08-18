@@ -1,5 +1,5 @@
 // components/MenuCard.jsx
-import React from 'react';
+import React, { useState } from 'react';
 import { getCloudinaryImageUrl } from '../utils/cloudinary';
 
 /**
@@ -11,7 +11,8 @@ import { getCloudinaryImageUrl } from '../utils/cloudinary';
  */
 function MenuCard({ item, language }) {
   const isRTL = language === 'ar';
-  const imageUrl = getCloudinaryImageUrl(item);
+  const [imageFailed, setImageFailed] = useState(false);
+  const imageUrl = imageFailed ? null : getCloudinaryImageUrl(item);
 
   return (
     <div className="col-md-6 col-lg-4">
@@ -22,6 +23,7 @@ function MenuCard({ item, language }) {
             src={imageUrl}
             alt={language === 'ar' ? item.nameAr : item.nameEn}
             loading="lazy"
+            onError={() => setImageFailed(true)}
           />
         )}
         <div className="menu-item-body">

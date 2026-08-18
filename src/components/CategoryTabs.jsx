@@ -1,5 +1,5 @@
 // components/CategoryCard.jsx
-import React from 'react';
+import React, { useState } from 'react';
 import { getCloudinaryImageUrl } from '../utils/cloudinary';
 
 /**
@@ -12,7 +12,8 @@ import { getCloudinaryImageUrl } from '../utils/cloudinary';
  */
 function CategoryCard({ category, language, onClick }) {
   const isRTL = language === 'ar';
-  const imageUrl = getCloudinaryImageUrl(category);
+  const [imageFailed, setImageFailed] = useState(false);
+  const imageUrl = imageFailed ? null : getCloudinaryImageUrl(category);
 
   return (
     <div className="col-md-6 col-lg-4">
@@ -31,6 +32,7 @@ function CategoryCard({ category, language, onClick }) {
               src={imageUrl}
               alt={language === 'ar' ? category.nameAr : category.nameEn}
               loading="lazy"
+              onError={() => setImageFailed(true)}
             />
           ) : (
             <div className="category-icon" style={{ color: '#ffffff' }}>
