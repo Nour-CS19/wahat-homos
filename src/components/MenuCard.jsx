@@ -1,5 +1,6 @@
 // components/MenuCard.jsx
 import React from 'react';
+import { getCloudinaryImageUrl } from '../utils/cloudinary';
 
 /**
  * MenuCard Component
@@ -10,10 +11,19 @@ import React from 'react';
  */
 function MenuCard({ item, language }) {
   const isRTL = language === 'ar';
+  const imageUrl = getCloudinaryImageUrl(item);
 
   return (
     <div className="col-md-6 col-lg-4">
       <div className="menu-item-card">
+        {imageUrl && (
+          <img
+            className="menu-item-image"
+            src={imageUrl}
+            alt={language === 'ar' ? item.nameAr : item.nameEn}
+            loading="lazy"
+          />
+        )}
         <div className="menu-item-body">
           {/* Item Name and Price */}
           <div className="d-flex justify-content-between align-items-start mb-3">

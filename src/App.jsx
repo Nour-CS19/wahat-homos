@@ -4,6 +4,7 @@ import CategoryCard from './components/CategoryTabs';
 import MenuCard from './components/MenuCard';
 import { getAllMenuItems } from './services/menuService';
 import { getAllCategories } from './services/CategoryService';
+import { getCloudinaryImageUrl } from './utils/cloudinary';
 import './App.css';
 
 function App() {
@@ -221,7 +222,15 @@ function App() {
                   </button>
                   
                   <h2 className="category-title" style={{ color: selectedCategory.color, margin: 0 }}>
-                    <span className="me-2">{selectedCategory.icon}</span>
+                    {getCloudinaryImageUrl(selectedCategory) ? (
+                      <img
+                        className="category-title-image"
+                        src={getCloudinaryImageUrl(selectedCategory)}
+                        alt=""
+                      />
+                    ) : (
+                      <span className="me-2">{selectedCategory.icon || '🍽️'}</span>
+                    )}
                     {isRTL ? selectedCategory.nameAr : selectedCategory.nameEn}
                   </h2>
                 </div>

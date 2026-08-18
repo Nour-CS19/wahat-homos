@@ -1,5 +1,6 @@
 // components/CategoryCard.jsx
 import React from 'react';
+import { getCloudinaryImageUrl } from '../utils/cloudinary';
 
 /**
  * CategoryCard Component
@@ -11,6 +12,7 @@ import React from 'react';
  */
 function CategoryCard({ category, language, onClick }) {
   const isRTL = language === 'ar';
+  const imageUrl = getCloudinaryImageUrl(category);
 
   return (
     <div className="col-md-6 col-lg-4">
@@ -23,9 +25,18 @@ function CategoryCard({ category, language, onClick }) {
         onClick={onClick}
       >
         <div className="category-card-body" style={{ direction: isRTL ? 'rtl' : 'ltr' }}>
-          <div className="category-icon" style={{ color: '#ffffff' }}>
-            {category.icon}
-          </div>
+          {imageUrl ? (
+            <img
+              className="category-image"
+              src={imageUrl}
+              alt={language === 'ar' ? category.nameAr : category.nameEn}
+              loading="lazy"
+            />
+          ) : (
+            <div className="category-icon" style={{ color: '#ffffff' }}>
+              {category.icon || '🍽️'}
+            </div>
+          )}
           <h3 className="category-name">
             {language === 'ar' ? category.nameAr : category.nameEn}
           </h3>
